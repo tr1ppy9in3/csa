@@ -1,0 +1,10 @@
+=== 1. ASCII 'a'..'z' (ns/el) ===
+rand_ascii: cmp_if=1.7218  cmp_o2=0.5496  lut256=0.2772
+all_lower : cmp_if=0.3829  cmp_o2=0.5310  lut256=0.2723
+
+=== 2. Buy/Sell orders (ns/el) ===
+branchy_1pass=3.4504  partition_2pass=4.6154
+
+=== 3. Boolean flags (ns/el) ===
+rand_50_50: inc_if=3.1259  inc_arith=0.4369 | zero_if=3.0661  zero_arith=0.5636
+all_1     : inc_if=0.5538  inc_arith=0.4387 | zero_if=0.3503  zero_arith=0.5436

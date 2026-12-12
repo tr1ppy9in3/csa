@@ -1,0 +1,12 @@
+#include <stdint.h>
+#include <stddef.h>
+
+size_t lb_branchy(const int32_t *a, size_t n, int32_t key) {
+    size_t lo = 0, hi = n;
+    while (lo < hi) {
+        size_t mid = lo + ((hi - lo) >> 1);
+        if (a[mid] < key) lo = mid + 1;
+        else              hi = mid;
+    }
+    return lo;
+}

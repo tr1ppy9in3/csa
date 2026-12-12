@@ -1,0 +1,9 @@
+const switch: branch-misses=11547
+const fptr: branch-misses=15402
+const direct_noinline: branch-misses=11889
+cycle switch: branch-misses=16131
+cycle fptr: branch-misses=22503
+cycle direct_noinline: branch-misses=13284
+rand switch: branch-misses=35022721
+rand fptr: branch-misses=35033946
+rand direct_noinline: branch-misses=10412

@@ -1,0 +1,4 @@
+mode,switch,fptr,direct_noinline,direct_inline
+const,0.532,1.095,0.647,0.283
+cycle,1.332,1.534,0.674,0.290
+rand,6.654,6.613,0.648,0.328

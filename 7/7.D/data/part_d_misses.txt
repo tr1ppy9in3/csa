@@ -1,0 +1,12 @@
+N=1024 branchy: branch-misses=36320211
+N=1024 branchless: branch-misses=12171
+N=1024 prefetch: branch-misses=10478
+N=1024 eytz: branch-misses=54914
+N=65536 branchy: branch-misses=54199893
+N=65536 branchless: branch-misses=13592
+N=65536 prefetch: branch-misses=15517
+N=65536 eytz: branch-misses=25002
+N=4194304 branchy: branch-misses=16676396
+N=4194304 branchless: branch-misses=29064
+N=4194304 prefetch: branch-misses=18698
+N=4194304 eytz: branch-misses=74381

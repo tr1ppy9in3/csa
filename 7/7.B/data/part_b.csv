@@ -1,0 +1,10 @@
+func,data,if,ternary,mask
+absdiff,rand,3.1039,0.5917,0.5735
+absdiff,const,0.4713,0.5993,0.5796
+absdiff,alt,0.4705,0.5877,0.5723
+relu,rand,2.9387,0.3879,0.5584
+relu,const,0.3586,0.3784,0.5120
+relu,alt,0.2546,0.3757,0.4929
+max,rand,0.4091,0.4896,0.5893
+max,const,0.4032,0.5594,0.6284
+max,alt,0.5797,0.5537,0.5889

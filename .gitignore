@@ -1,3 +1,8 @@
 .obsidian/
-bin/
 __pycache__/
+bin/
+out/
+asm/
+study-repo/
+7/7.F/prof_good/
+7/7.F/prof_bad/

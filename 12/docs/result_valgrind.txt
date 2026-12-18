@@ -1,0 +1,6 @@
+ВСЕ ПРОВЕРКИ ПРОШЛИ
+==2207==     in use at exit: 0 bytes in 0 blocks
+==2207==   total heap usage: 101,056 allocs, 101,056 frees, 15,003,288 bytes allocated
+==2207== All heap blocks were freed -- no leaks are possible
+==2207== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+valgrind exit code: 0

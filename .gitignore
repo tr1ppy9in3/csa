@@ -1,6 +1,7 @@
 .obsidian/
 __pycache__/
 bin/
+build/
 out/
 asm/
 study-repo/

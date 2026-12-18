@@ -1,0 +1,25 @@
+n=4096, матрица 64 МБ
+naive            164.18 мс  correct=1
+recursive         41.23 мс  correct=1
+--- блочная, по размеру блока b ---
+block b=1        206.56 мс  correct=1
+block b=2         83.23 мс  correct=1
+block b=4         43.85 мс  correct=1
+block b=7         38.13 мс  correct=1
+block b=8         24.00 мс  correct=1
+block b=13        30.17 мс  correct=1
+block b=16        25.88 мс  correct=1
+block b=24        61.50 мс  correct=1
+block b=32        55.39 мс  correct=1
+block b=48        56.49 мс  correct=1
+block b=50        62.23 мс  correct=1
+block b=64        52.59 мс  correct=1
+block b=77        47.85 мс  correct=1
+block b=100       49.98 мс  correct=1
+block b=128       46.91 мс  correct=1
+block b=200       55.08 мс  correct=1
+block b=256       57.33 мс  correct=1
+block b=333       66.23 мс  correct=1
+block b=512       69.37 мс  correct=1
+block b=1024     126.94 мс  correct=1
+block b=2048     146.18 мс  correct=1

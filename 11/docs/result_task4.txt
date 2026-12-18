@@ -1,0 +1,54 @@
+# прогон 1
+struct S1  sizeof=12  alignof=4
+struct S2  sizeof=8   alignof=4
+struct S3  sizeof=24  alignof=8
+struct S4  sizeof=16  alignof=8
+struct S5  sizeof=6   alignof=1
+struct S6  sizeof=6   alignof=2
+struct S7  sizeof=64  alignof=64
+char=1 short=2 int=4 long=8 float=4 double=8 long double=16
+--- сумма float, AVX2 loadu ---
+4 КБ (в L1)         off=0      0.035 нс/float  (115.42 ГБ/с)
+4 КБ (в L1)         off=4      0.035 нс/float  (113.88 ГБ/с)
+512 КБ (в L2)       off=0      0.066 нс/float  ( 60.84 ГБ/с)
+512 КБ (в L2)       off=4      0.056 нс/float  ( 71.13 ГБ/с)
+64 МБ (в памяти) off=0      0.219 нс/float  ( 18.26 ГБ/с)
+64 МБ (в памяти) off=4      0.227 нс/float  ( 17.59 ГБ/с)
+--- то же, но malloc(n) без явного выравнивания: адрес % 64 ---
+malloc: 0x7644d5f00010  % 64 = 16
+# прогон 2
+struct S1  sizeof=12  alignof=4
+struct S2  sizeof=8   alignof=4
+struct S3  sizeof=24  alignof=8
+struct S4  sizeof=16  alignof=8
+struct S5  sizeof=6   alignof=1
+struct S6  sizeof=6   alignof=2
+struct S7  sizeof=64  alignof=64
+char=1 short=2 int=4 long=8 float=4 double=8 long double=16
+--- сумма float, AVX2 loadu ---
+4 КБ (в L1)         off=0      0.036 нс/float  (111.30 ГБ/с)
+4 КБ (в L1)         off=4      0.036 нс/float  (111.71 ГБ/с)
+512 КБ (в L2)       off=0      0.060 нс/float  ( 66.91 ГБ/с)
+512 КБ (в L2)       off=4      0.056 нс/float  ( 71.26 ГБ/с)
+64 МБ (в памяти) off=0      0.259 нс/float  ( 15.46 ГБ/с)
+64 МБ (в памяти) off=4      0.241 нс/float  ( 16.61 ГБ/с)
+--- то же, но malloc(n) без явного выравнивания: адрес % 64 ---
+malloc: 0x75d3aaaff010  % 64 = 16
+# прогон 3
+struct S1  sizeof=12  alignof=4
+struct S2  sizeof=8   alignof=4
+struct S3  sizeof=24  alignof=8
+struct S4  sizeof=16  alignof=8
+struct S5  sizeof=6   alignof=1
+struct S6  sizeof=6   alignof=2
+struct S7  sizeof=64  alignof=64
+char=1 short=2 int=4 long=8 float=4 double=8 long double=16
+--- сумма float, AVX2 loadu ---
+4 КБ (в L1)         off=0      0.034 нс/float  (116.21 ГБ/с)
+4 КБ (в L1)         off=4      0.036 нс/float  (112.55 ГБ/с)
+512 КБ (в L2)       off=0      0.058 нс/float  ( 68.52 ГБ/с)
+512 КБ (в L2)       off=4      0.059 нс/float  ( 67.67 ГБ/с)
+64 МБ (в памяти) off=0      0.238 нс/float  ( 16.83 ГБ/с)
+64 МБ (в памяти) off=4      0.232 нс/float  ( 17.21 ГБ/с)
+--- то же, но malloc(n) без явного выравнивания: адрес % 64 ---
+malloc: 0x774acc2ff010  % 64 = 16

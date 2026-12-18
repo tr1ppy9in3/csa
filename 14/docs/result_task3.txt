@@ -1,0 +1,12 @@
+## внешняя, M=N/8, k=8
+N=33554432 M=4194304 k=8 B=65536 runs=8 merge_passes=1 time=4.85 s sort_in_ram=3.88 s user=4.21 s sys=0.36 s read=0.54 GB write=0.54 GB reads=520 writes=520 speed=0.055 GB/s
+check n=33554432 sorted=yes sum=9213917219680111894 xor=208078771925305638
+## наивная: всё в RAM (M=N)
+N=33554432 M=33554432 k=8 B=65536 runs=1 merge_passes=0 time=4.72 s sort_in_ram=4.48 s user=4.16 s sys=0.38 s read=0.27 GB write=0.27 GB reads=1 writes=1 speed=0.057 GB/s
+check n=33554432 sorted=yes sum=9213917219680111894 xor=208078771925305638
+## системная sort -n (текст; время только самой sort, без конвертации)
+размер текста: 0.68 ГБ
+# sort -S 128M
+sort_time=30.267
+# sort -S 1G
+sort_time=35.391

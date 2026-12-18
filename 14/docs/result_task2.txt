@@ -1,0 +1,7 @@
+# прогон 1
+N=268435456 M=16777216 k=8 B=65536 runs=16 merge_passes=2 time=73.46 s sort_in_ram=30.31 s user=37.03 s sys=3.55 s read=6.44 GB write=6.44 GB reads=8208 writes=8208 speed=0.029 GB/s
+# прогон 2
+N=268435456 M=16777216 k=8 B=65536 runs=16 merge_passes=2 time=40.82 s sort_in_ram=30.87 s user=36.14 s sys=4.23 s read=6.44 GB write=6.44 GB reads=8208 writes=8208 speed=0.053 GB/s
+# прогон 3
+N=268435456 M=16777216 k=8 B=65536 runs=16 merge_passes=2 time=41.01 s sort_in_ram=30.27 s user=35.53 s sys=4.42 s read=6.44 GB write=6.44 GB reads=8208 writes=8208 speed=0.052 GB/s
+check n=268435456 sorted=yes sum=2165412181685016788 xor=8447698383989670798

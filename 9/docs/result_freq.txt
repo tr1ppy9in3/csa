@@ -1,0 +1,10 @@
+freq 3.654 GHz
+freq 3.959 GHz
+freq 3.847 GHz
+freq 2.929 GHz
+freq 2.985 GHz
+freq 4.103 GHz
+freq 4.105 GHz
+freq 4.069 GHz
+freq 3.633 GHz
+freq 4.044 GHz

@@ -1,0 +1,64 @@
+# cachegrind: D1=49152/12-way, LL=524288/8-way. n=2^20, nq=0 и nq=200000 (вычесть первое из второго)
+### kind=1 nq=0
+std logn=20 nq=0 checksum=0
+==2503== D1  misses:       67,270  (    1,324 rd   +    65,946 wr)
+==2503== LLd misses:       67,099  (    1,172 rd   +    65,927 wr)
+==2503== Mispredicts:       3,395  (    3,163 cond +       232 ind)
+### kind=1 nq=200000
+std logn=20 nq=200000 checksum=209614690886
+==2507== D1  misses:     2,880,144  (2,801,692 rd   +    78,452 wr)
+==2507== LLd misses:     2,623,058  (2,544,625 rd   +    78,433 wr)
+==2507== Mispredicts:    2,210,365  (2,210,131 cond +       234 ind)
+### kind=2 nq=0
+branchless logn=20 nq=0 checksum=0
+==2510== D1  misses:       67,270  (    1,324 rd   +    65,946 wr)
+==2510== LLd misses:       67,099  (    1,172 rd   +    65,927 wr)
+==2510== Mispredicts:       3,392  (    3,160 cond +       232 ind)
+### kind=2 nq=200000
+branchless logn=20 nq=200000 checksum=209614690886
+==2513== D1  misses:     2,880,137  (2,801,684 rd   +    78,453 wr)
+==2513== LLd misses:     2,622,906  (2,544,472 rd   +    78,434 wr)
+==2513== Mispredicts:    2,211,262  (2,211,028 cond +       234 ind)
+### kind=3 nq=0
+eytzinger logn=20 nq=0 checksum=0
+==2516== D1  misses:       198,643  (   66,873 rd   +   131,770 wr)
+==2516== LLd misses:       198,211  (   66,721 rd   +   131,490 wr)
+==2516== Mispredicts:      225,912  (  225,680 cond +       232 ind)
+### kind=3 nq=200000
+eytzinger logn=20 nq=200000 checksum=209614690886
+==2519== D1  misses:     1,903,734  (1,759,453 rd   +   144,281 wr)
+==2519== LLd misses:     1,070,727  (  926,726 rd   +   144,001 wr)
+==2519== Mispredicts:      425,940  (  425,706 cond +       234 ind)
+### kind=4 nq=0
+btree logn=20 nq=0 checksum=0
+==2522== D1  misses:      272,678  (  136,800 rd   +   135,878 wr)
+==2522== LLd misses:      272,507  (  136,648 rd   +   135,859 wr)
+==2522== Mispredicts:       8,426  (    8,193 cond +       233 ind)
+### kind=4 nq=200000
+btree logn=20 nq=200000 checksum=209614690886
+==2525== D1  misses:       748,961  (  600,574 rd   +   148,387 wr)
+==2525== LLd misses:       543,380  (  395,012 rd   +   148,368 wr)
+==2525== Mispredicts:      208,480  (  208,245 cond +       235 ind)
+# граф n=2e5 m=2e6: reps=0 (построение) и reps=1
+### mode=1 reps=0
+n=200000 m=2000000
+==2528== D1  misses:     6,486,234  ( 4,229,082 rd   + 2,257,152 wr)
+==2528== LLd misses:     4,833,655  ( 2,636,302 rd   + 2,197,353 wr)
+==2528== Mispredicts:        3,330  (     3,118 cond +       212 ind)
+### mode=1 reps=1
+n=200000 m=2000000
+BFS CSR     139.2 мс  (checksum 1113642540909)
+==2531== D1  misses:      9,140,390  ( 6,857,873 rd   +  2,282,517 wr)
+==2531== LLd misses:      6,496,295  ( 4,273,904 rd   +  2,222,391 wr)
+==2531== Mispredicts:       369,425  (   369,203 cond +        222 ind)
+### mode=2 reps=0
+n=200000 m=2000000
+==2534== D1  misses:      3,466,650  ( 2,215,983 rd   +  1,250,667 wr)
+==2534== LLd misses:      3,123,465  ( 1,872,909 rd   +  1,250,556 wr)
+==2534== Mispredicts:         3,585  (     3,375 cond +        210 ind)
+### mode=2 reps=1
+n=200000 m=2000000
+BFS списки  373.9 мс  (checksum 1113642540909)
+==2537== D1  misses:      7,837,490  ( 6,561,240 rd   +  1,276,250 wr)
+==2537== LLd misses:      6,892,642  ( 5,617,019 rd   +  1,275,623 wr)
+==2537== Mispredicts:       369,506  (   369,286 cond +        220 ind)

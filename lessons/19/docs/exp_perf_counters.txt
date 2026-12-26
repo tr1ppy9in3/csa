@@ -1,0 +1,51 @@
+--- threads=1 places=cores N=1920 ---
+mode=opt isa=avx512 n=1920 threads=1 threads_req=1 threads_varied=0 bind=close places=cores sched=dynamic,1 mc=240 kc=256 nc=4096 warmup=0 reps=3 unit=s median=2.249261 min=2.054744 max=2.272781 gflops=6.29 path=double recomputed=1 raw_s=2.054744,2.272781,2.249261
+
+ Performance counter stats for 'env OMP_NUM_THREADS=1 OMP_PROC_BIND=close OMP_PLACES=cores SGEMM_WARMUP=0 SGEMM_REPS=3 ./run.sh 1920 out/exp.jOnggj4P/A1920.bin out/exp.jOnggj4P/B1920.bin out/exp.jOnggj4P/C.bin':
+
+       31088453010      cycles:u                                                              
+       33109996004      instructions:u                                                        
+        2962737472      cache-references:u                                                    
+         820092207      cache-misses:u                                                        
+                 0      context-switches:u                                                    
+
+       6.785271268 seconds time elapsed
+
+       6.583843000 seconds user
+       0.034818000 seconds sys
+
+
+--- threads=8 places=cores N=1920 ---
+mode=opt isa=avx512 n=1920 threads=8 threads_req=8 threads_varied=0 bind=close places=cores sched=dynamic,1 mc=240 kc=256 nc=4096 warmup=0 reps=3 unit=s median=0.330994 min=0.310187 max=0.339190 gflops=42.77 path=double recomputed=1 raw_s=0.330994,0.339190,0.310187
+
+ Performance counter stats for 'env OMP_NUM_THREADS=8 OMP_PROC_BIND=close OMP_PLACES=cores SGEMM_WARMUP=0 SGEMM_REPS=3 ./run.sh 1920 out/exp.jOnggj4P/A1920.bin out/exp.jOnggj4P/B1920.bin out/exp.jOnggj4P/C.bin':
+
+       34750328517      cycles:u                                                              
+       33209064042      instructions:u                                                        
+        2863105173      cache-references:u                                                    
+         210351142      cache-misses:u                                                        
+                 0      context-switches:u                                                    
+
+       1.175814974 seconds time elapsed
+
+       7.633172000 seconds user
+       0.037673000 seconds sys
+
+
+--- threads=16 places=threads N=1920 ---
+mode=opt isa=avx512 n=1920 threads=16 threads_req=16 threads_varied=0 bind=close places=threads sched=dynamic,1 mc=120 kc=256 nc=4096 warmup=0 reps=3 unit=s median=0.283337 min=0.272046 max=0.323468 gflops=49.96 path=double recomputed=1 raw_s=0.323468,0.283337,0.272046
+
+ Performance counter stats for 'env OMP_NUM_THREADS=16 OMP_PROC_BIND=close OMP_PLACES=threads SGEMM_WARMUP=0 SGEMM_REPS=3 ./run.sh 1920 out/exp.jOnggj4P/A1920.bin out/exp.jOnggj4P/B1920.bin out/exp.jOnggj4P/C.bin':
+
+       56041748249      cycles:u                                                              
+       33554250069      instructions:u                                                        
+        2727288007      cache-references:u                                                    
+         202102260      cache-misses:u                                                        
+                 0      context-switches:u                                                    
+
+       1.065579975 seconds time elapsed
+
+      13.878289000 seconds user
+       0.055968000 seconds sys
+
+

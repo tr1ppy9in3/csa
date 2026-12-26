@@ -1,0 +1,20 @@
+cores_physical=8
+cpus_logical=16
+Architecture:                            x86_64
+CPU(s):                                  16
+Model name:                              11th Gen Intel(R) Core(TM) i9-11900KF @ 3.50GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves vnmi avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm md_clear flush_l1d arch_capabilities
+L1d cache:                               384 KiB (8 instances)
+L2 cache:                                4 MiB (8 instances)
+L3 cache:                                16 MiB (1 instance)
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Mem:            15Gi       2.0Gi        12Gi       127Mi       1.1Gi        13Gi
+Swap:          4.0Gi          0B       4.0Gi
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 GNU/Linux
+python3=Python 3.14.4
+matplotlib=3.10.7+dfsg1
+cflags=-O3 -march=native -fopenmp -Wall -Wextra
+seed_a=1 seed_b=2

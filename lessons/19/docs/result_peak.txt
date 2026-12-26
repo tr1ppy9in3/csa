@@ -1,0 +1,2 @@
+isa=avx512 threads=1 threads_req=1 threads_varied=0 reps=5 unit=s best_s=0.124773 median_s=0.125703 min_s=0.124773 max_s=0.126082 peak=153.9 peak_med=152.7 peak_min=152.3 peak_max=153.9 GFLOPS iters=50000000 acc=12 raw_s=0.126082,0.125839,0.125646,0.124773,0.125703
+isa=avx512 threads=8 threads_req=8 threads_varied=0 reps=5 unit=s best_s=0.210690 median_s=0.217307 min_s=0.210690 max_s=0.222866 peak=729.0 peak_med=706.8 peak_min=689.2 peak_max=729.0 GFLOPS iters=50000000 acc=12 raw_s=0.217307,0.214156,0.210690,0.219808,0.222866

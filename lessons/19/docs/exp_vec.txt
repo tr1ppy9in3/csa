@@ -1,0 +1,78 @@
+--- GCC -fopt-info-vec-optimized / missed ---
+src/sgemm.c:95:1: missed: couldn't vectorize loop
+src/sgemm.c:94:1: missed: couldn't vectorize loop
+src/sgemm.c:171:54: missed: couldn't vectorize loop
+src/sgemm.c:173:56: missed: not vectorized: complicated access pattern.
+src/sgemm.c:172:58: optimized: loop vectorized using 32 byte vectors
+src/sgemm.c:172:58: optimized: loop vectorized using 16 byte vectors
+src/sgemm.c:171:54: missed: couldn't vectorize loop
+src/sgemm.c:173:79: missed: not vectorized: complicated access pattern.
+src/sgemm.c:172:58: optimized: loop vectorized using 32 byte vectors
+src/sgemm.c:172:58: optimized: loop vectorized using 16 byte vectors
+src/sgemm.c:170:33: missed: statement clobbers memory: pretmp_342 (_39, _345, _109, &t, nr_28, 0);
+src/sgemm.c:167:33: missed: statement clobbers memory: pretmp_342 (_39, _345, _109, dst_101, n_33, _134);
+src/sgemm.c:170:33: missed: statement clobbers memory: pretmp_309 (_39, _306, _325, &t, nr_28, 0);
+src/sgemm.c:167:33: missed: statement clobbers memory: pretmp_309 (_39, _306, _325, dst_314, n_33, _134);
+--- objdump kernel_generic ---
+0000000000000000 <kernel_generic>:
+       0:	f3 0f 1e fa          	endbr64
+       4:	55                   	push   %rbp
+       5:	c5 f9 ef c0          	vpxor  %xmm0,%xmm0,%xmm0
+       9:	48 89 e5             	mov    %rsp,%rbp
+       c:	41 57                	push   %r15
+       e:	41 56                	push   %r14
+      10:	41 55                	push   %r13
+      12:	41 54                	push   %r12
+      14:	53                   	push   %rbx
+      15:	48 83 e4 e0          	and    $0xffffffffffffffe0,%rsp
+      19:	48 81 ec 00 03 00 00 	sub    $0x300,%rsp
+      20:	64 4c 8b 3c 25 28 00 	mov    %fs:0x28,%r15
+      27:	00 00 
+      29:	4c 89 bc 24 f8 02 00 	mov    %r15,0x2f8(%rsp)
+      30:	00 
+      31:	4d 89 c7             	mov    %r8,%r15
+      34:	c5 fd 7f 84 24 60 02 	vmovdqa %ymm0,0x260(%rsp)
+      3b:	00 00 
+      3d:	c5 fd 7f 84 24 80 02 	vmovdqa %ymm0,0x280(%rsp)
+      44:	00 00 
+      46:	c5 fd 7f 84 24 a0 02 	vmovdqa %ymm0,0x2a0(%rsp)
+      4d:	00 00 
+      4f:	c5 fd 7f 84 24 c0 02 	vmovdqa %ymm0,0x2c0(%rsp)
+      56:	00 00 
+      58:	48 85 ff             	test   %rdi,%rdi
+      5b:	0f 84 27 18 00 00    	je     1888 <kernel_generic+0x1888>
+      61:	48 8d 47 ff          	lea    -0x1(%rdi),%rax
+      65:	49 89 fa             	mov    %rdi,%r10
+      68:	49 89 f6             	mov    %rsi,%r14
+      6b:	49 89 d3             	mov    %rdx,%r11
+      6e:	48 83 f8 06          	cmp    $0x6,%rax
+      72:	0f 86 d4 18 00 00    	jbe    194c <kernel_generic+0x194c>
+      78:	48 89 7c 24 18       	mov    %rdi,0x18(%rsp)
+      7d:	c5 e0 57 db          	vxorps %xmm3,%xmm3,%xmm3
+      81:	49 89 fd             	mov    %rdi,%r13
+      84:	62 61 7d 28 6f 0d 00 	vmovdqa32 0x0(%rip),%ymm25        # 8e <kernel_generic+0x8e>
+      8b:	00 00 00 
+      8e:	48 89 74 24 10       	mov    %rsi,0x10(%rsp)
+      93:	62 e1 7d 28 6f 3d 00 	vmovdqa32 0x0(%rip),%ymm23        # 9d <kernel_generic+0x9d>
+      9a:	00 00 00 
+      9d:	49 c1 ed 03          	shr    $0x3,%r13
+      a1:	48 89 f3             	mov    %rsi,%rbx
+      a4:	48 89 d0             	mov    %rdx,%rax
+      a7:	45 31 e4             	xor    %r12d,%r12d
+      aa:	c5 fc 29 9c 24 e0 01 	vmovaps %ymm3,0x1e0(%rsp)
+      b1:	00 00 
+      b3:	62 61 7c 28 28 fb    	vmovaps %ymm3,%ymm31
+      b9:	c5 fc 29 9c 24 c0 01 	vmovaps %ymm3,0x1c0(%rsp)
+      c0:	00 00 
+      c2:	49 89 d6             	mov    %rdx,%r14
+      c5:	49 89 cb             	mov    %rcx,%r11
+      c8:	c5 fc 29 9c 24 a0 01 	vmovaps %ymm3,0x1a0(%rsp)
+      cf:	00 00 
+      d1:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+      d8:	c5 7c 10 00          	vmovups (%rax),%ymm8
+      dc:	c5 7c 10 b8 80 00 00 	vmovups 0x80(%rax),%ymm15
+      e3:	00 
+      e4:	49 ff c4             	inc    %r12
+      e7:	48 83 eb 80          	sub    $0xffffffffffffff80,%rbx
+--- objdump stack accesses in kernel_avx512 ---
+1

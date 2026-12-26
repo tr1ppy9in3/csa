@@ -1,0 +1,1 @@
+threads=8 threads_req=8 threads_varied=0 reps=10 unit=s bytes_per_elem=12 best_s=0.016614 median_s=0.016734 min_s=0.016614 max_s=0.018038 triad=24.2 triad_med=24.1 GB/s check=7 raw_s=0.016949,0.016614,0.016887,0.016637,0.017781,0.016666,0.016801,0.016644,0.016650,0.018038
